@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - JUAN EVENTOS</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .sidebar-link { transition: all 0.2s; }
+        .sidebar-link:hover { background-color: rgba(255, 255, 255, 0.1); }
+        .sidebar-link.active { background-color: rgba(255, 255, 255, 0.2); }
+        /* Se você tiver algum estilo para a classe 'watermark-bg', inclua aqui */
+    </style>
+</head>
+<body class="bg-gray-50">
+    <div class="watermark-bg"></div> 
+    
+    <div class="flex h-screen">
+        <aside class="w-64 bg-gradient-to-b from-purple-600 to-purple-800 text-white">
+            <div class="p-6">
+                <h1 class="text-2xl font-bold">JUAN EVENTOS</h1>
+                <p class="text-purple-200 text-sm mt-1">Dashboard</p>
+            </div>
+            <nav class="mt-6">
+                <a href="#" onclick="mostrarSecao('perfil')" class="sidebar-link active block px-6 py-3 hover:bg-purple-700">
+                    <i class="fas fa-user mr-3"></i><span class="text-lg"> Meu Perfil</span>
+                </a>
+                <a href="#" onclick="mostrarSecao('eventos')" class="sidebar-link block px-6 py-3 hover:bg-purple-700">
+                    <i class="fas fa-calendar-alt mr-3"></i><span class="text-lg"> Meus Eventos</span>
+                </a>
+                <a href="#" onclick="mostrarSecao('equipamentos')" class="sidebar-link block px-6 py-3 hover:bg-purple-700">
+                    <i class="fas fa-drum mr-3"></i><span class="text-lg"> Equipamentos</span>
+                </a>
+                <a href="/" class="sidebar-link block px-6 py-3 hover:bg-purple-700">
+                    <i class="fas fa-arrow-alt-circle-left mr-3"></i><span class="text-lg"> Voltar ao Site</span>
+                </a>
+                <a href="#" onclick="logout()" class="sidebar-link block px-6 py-3 hover:bg-purple-700 mt-4 border-t border-purple-500">
+                    <i class="fas fa-sign-out-alt mr-3"></i><span class="text-lg"> Sair</span>
+                </a>
+            </nav>
+        </aside>
+
+        <main class="flex-1 overflow-y-auto">
+            <header class="bg-white shadow-sm">
+                <div class="px-8 py-4">
+                    <h2 class="text-2xl font-bold text-gray-800">Bem-vindo, <span id="userName">Usuário</span>!</h2>
+                    <p class="text-gray-600">Tipo de conta: <span id="userType" class="font-medium">...</span></p>
+                </div>
+            </header>
+
+            <div class="p-8">
+                <section id="secaoPerfil" class="secao">
+                    <div class="bg-white rounded-xl shadow-lg p-8">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6">Meu Perfil</h3>
+                        <div id="perfilContent">
+                            <div class="animate-pulse">
+                                <div class="h-4 bg-gray-200 rounded w-3/4 mb-4"></div>
+                                <div class="h-4 bg-gray-200 rounded w-1/2"></div>
+                            </div>
+                        </div>
+                        <button onclick="mostrarFormEditarPerfil()" class="mt-6 bg-purple-600 text-white px-6 py-2 rounded-lg hover:bg-purple-700 transition">
+                            Editar Perfil
+                        </button>
+                    </div>
+                </section>
+
+                <section id="secaoEventos" class="secao hidden">
+                    <div class="bg-white rounded-xl shadow-lg p-8">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-2xl font-bold text-gray-800">Meus Eventos</h3>
+                            <button onclick="mostrarFormNovoEvento()" class="bg-purple-600 text-white px-6 py-2 rounded-lg hover:bg-purple-700 transition">
+                                + Novo Evento
+                            </button>
+                        </div>
+                        <div id="eventosContent">
+                            <div class="animate-pulse">
+                                <div class="h-20 bg-gray-200 rounded mb-4"></div>
+                                <div class="h-20 bg-gray-200 rounded"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="secaoEquipamentos" class="secao hidden">
+                    <div class="bg-white rounded-xl shadow-lg p-8">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6">Catálogo de Equipamentos</h3>
+                        <div id="equipamentosContent">
+                            <div class="animate-pulse grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                <div class="h-64 bg-gray-200 rounded"></div>
+                                <div class="h-64 bg-gray-200 rounded"></div>
+                                <div class="h-64 bg-gray-200 rounded"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <div id="modalEditarPerfil" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl p-8 max-w-md w-full mx-4">
+            <h3 class="text-2xl font-bold text-gray-800 mb-6">Editar Perfil</h3>
+            <form id="formEditarPerfil">
+                <div class="mb-4">
+                    <label class="block text-gray-700 font-medium mb-2">Nome</label>
+                    <input type="text" id="editNome" required 
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600">
+                </div>
+                <div class="mb-6">
+                    <label class="block text-gray-700 font-medium mb-2">Telefone</label>
+                    <input type="tel" id="editTelefone" 
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600">
+                </div>
+                <div class="flex space-x-4">
+                    <button type="submit" class="flex-1 bg-purple-600 text-white py-2 rounded-lg hover:bg-purple-700">
+                        Salvar
+                    </button>
+                    <button type="button" onclick="fecharModal('modalEditarPerfil')" class="flex-1 bg-gray-300 text-gray-700 py-2 rounded-lg hover:bg-gray-400">
+                        Cancelar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modalNovoEvento" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl p-8 max-w-md w-full mx-4">
+            <h3 class="text-2xl font-bold text-gray-800 mb-6">Criar Novo Evento</h3>
+            <form id="formNovoEvento">
+                <div class="mb-4">
+                    <label class="block text-gray-700 font-medium mb-2">Tipo de Evento</label>
+                    <input type="text" id="eventoTipo" required placeholder="Ex: Casamento, Festa, Congresso"
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 font-medium mb-2">Localização</label>
+                    <input type="text" id="eventoLocal" required 
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 font-medium mb-2">Data do Evento</label>
+                    <input type="date" id="eventoData" required 
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600">
+                </div>
+                <div class="mb-6">
+                    <label class="block text-gray-700 font-medium mb-2">Número de Convidados</label>
+                    <input type="number" id="eventoConvidados" required min="1"
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600">
+                </div>
+                <div class="flex space-x-4">
+                    <button type="submit" class="flex-1 bg-purple-600 text-white py-2 rounded-lg hover:bg-purple-700">
+                        Criar Evento
+                    </button>
+                    <button type="button" onclick="fecharModal('modalNovoEvento')" class="flex-1 bg-gray-300 text-gray-700 py-2 rounded-lg hover:bg-gray-400">
+                        Cancelar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>

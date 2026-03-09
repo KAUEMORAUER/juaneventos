@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apresentação Institucional - JUAN EVENTOS - Centralizada</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ================= ESTILOS GERAIS ================= */
+        body { 
+            font-family: 'Montserrat', sans-serif; 
+            overflow: hidden; 
+            background-color: #0f172a; /* Azul Profundo */
+            background-image: radial-gradient(circle at 50% 50%, #1e293b 0%, #0f172a 100%);
+            color: #e2e8f0;
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+        /* Cores da Marca */
+        .text-gold { color: #d4af37; } /* Dourado Metálico */
+        .bg-gold { background-color: #d4af37; }
+        .border-gold { border-color: #d4af37; }
+        .text-blue-brand { color: #1e3a8a; }
+
+        /* ================= ESTRUTURA DO SLIDE ================= */
+        .slide {
+            display: none;
+            height: 100vh;
+            width: 100vw;
+            /* Reduzindo padding lateral para o conteúdo ter mais espaço para centralizar */
+            padding: 4rem; 
+            flex-direction: column;
+            position: relative;
+            z-index: 10;
+            /* Centralização base */
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        
+        .slide.active { 
+            display: flex; 
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        /* Rodapé Acadêmico Fixo */
+        .footer-fixed {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50px;
+            background: rgba(15, 23, 42, 0.95);
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 3rem;
+            font-size: 0.8rem;
+            color: #94a3b8;
+            z-index: 50;
+        }
+
+        /* Efeito Glassmorphism (Vidro) */
+        .glass-box {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 4px solid #d4af37;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            /* Garantindo que o glass-box seja centralizado se for usado inline-block */
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Moldura de Imagem Dourada (Específico do Slide 9) */
+        .image-frame-gold {
+            border: 2px solid rgba(212, 175, 55, 0.5);
+            padding: 10px;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+            background: rgba(15, 23, 42, 0.5);
+        }
+
+        /* ================= ANIMAÇÕES ================= */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Controles */
+        .nav-btn {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #d4af37;
+            padding: 1rem;
+            cursor: pointer;
+            border-radius: 50%;
+            transition: all 0.3s;
+            z-index: 60;
+        }
+        .nav-btn:hover { background: rgba(212, 175, 55, 0.2); }
+        .prev-btn { left: 20px; }
+        .next-btn { right: 20px; }
+
+    </style>
+</head>
+<body>
+
+    <!-- RODAPÉ FIXO -->
+    <div class="footer-fixed">
+        <span>JUAN EVENTOS &copy; 2025</span>
+        <span class="tracking-widest uppercase text-xs">Projeto de Desenvolvimento de Sistemas</span>
+        <span>Slide <span id="pageNumber">1</span> de 10</span>
+    </div>
+
+    <!-- NAVEGAÇÃO -->
+    <button class="nav-btn prev-btn" onclick="changeSlide(-1)"><i class="fas fa-chevron-left"></i></button>
+    <button class="nav-btn next-btn" onclick="changeSlide(1)"><i class="fas fa-chevron-right"></i></button>
+
+    <!-- SLIDE 1: CAPA (JÁ CENTRALIZADO) -->
+    <div class="slide active bg-cover bg-center" style="background-image: linear-gradient(rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.8)), url('fundodourado.png');">
+        <div class="flex flex-col h-full justify-center items-center text-center w-full">
+            <img src="logo.png" alt="Logo" class="h-32 mb-8 drop-shadow-2xl">
+            <h1 class="text-6xl font-bold text-gold mb-4 tracking-wide uppercase">Juan Eventos</h1>
+            <div class="w-24 h-1 bg-gold mb-8 mx-auto"></div>
+            <h2 class="text-3xl font-light text-white mb-12">Inovação e Segurança na Gestão de Eventos</h2>
+            
+            <div class="glass-box text-left inline-block max-w-2xl border-l-0 border-t-4 border-gold">
+                <p class="text-sm text-gray-400 mb-1">APRESENTADO POR</p>
+                <p class="text-xl font-bold text-white mb-4 text-center">Kauê Queiroz</p>
+                <p class="text-sm text-gray-400 mb-1">ORIENTAÇÃO</p>
+                <p class="text-lg text-white text-center">Desenvolvimento de Software Web & UX</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 2: INTRODUÇÃO E FILOSOFIA (Ajustado para centralização) -->
+    <div class="slide">
+        <div class="flex flex-col h-full justify-center items-center gap-12 max-w-4xl w-full">
+            <h2 class="text-5xl text-gold mb-4">A Filosofia "Client-Centric"</h2>
+            <div class="flex items-center gap-12 w-full">
+                <div class="w-1/2 text-left">
+                    <div class="glass-box mb-6 border-l-4 border-gold">
+                        <p class="text-lg leading-relaxed text-gray-300">
+                            No cenário atual, a tecnologia não é o fim, mas o meio. A fundação da <strong>Juan Eventos</strong> baseia-se na premissa de entregar exatamente o que o cliente deseja: <strong>controle, previsibilidade e excelência</strong>.
+                        </p>
+                    </div>
+                    <p class="text-gray-400 leading-relaxed text-justify">
+                        Nossa abordagem inverte a lógica tradicional de locação. Não oferecemos apenas equipamentos; oferecemos a tranquilidade de um evento bem executado. Através de uma escuta ativa das dores do mercado, desenvolvemos uma solução que prioriza a experiência do usuário (UX) acima da complexidade técnica.
+                    </p>
+                </div>
+                <div class="w-1/2 flex justify-center">
+                    <i class="fas fa-hand-holding-heart text-gold text-9xl opacity-80 drop-shadow-lg"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 3: O CENÁRIO E A PROBLEMATIZAÇÃO (Ajustado para centralização) -->
+    <div class="slide">
+        <h2 class="text-4xl text-white mb-10 border-b border-gray-700 pb-4 w-full max-w-5xl">Contextualização do Problema</h2>
+        <div class="grid grid-cols-2 gap-12 w-full max-w-5xl">
+            <div class="space-y-8 text-left">
+                <div class="glass-box">
+                    <h3 class="text-xl text-gold mb-2 font-bold"><i class="fas fa-exclamation-circle mr-2"></i> Insegurança Operacional</h3>
+                    <p class="text-sm text-gray-300">O mercado atual sofre com informalidade. Clientes frequentemente lidam com equipamentos sem manutenção, ausência de contratos claros e falhas logísticas que comprometem eventos inteiros.</p>
+                </div>
+                <div class="glass-box">
+                    <h3 class="text-xl text-gold mb-2 font-bold"><i class="fas fa-comments-dollar mr-2"></i> Desalinhamento de Expectativas</h3>
+                    <p class="text-sm text-gray-300">Existe uma lacuna entre o que o cliente idealiza e o que é entregue. A falta de ferramentas visuais e descrições técnicas precisas gera frustração.</p>
+                </div>
+            </div>
+            <div class="flex items-center justify-center bg-slate-800 rounded-lg p-8 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-blue-900 rounded-full blur-3xl opacity-20"></div>
+                <p class="text-2xl font-serif italic text-center text-gray-400 z-10">
+                    "A maior dor do organizador de eventos não é o preço, mas a incerteza da entrega."
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 4: A SOLUÇÃO PROPOSTA (Ajustado para centralização) -->
+    <div class="slide">
+        <h2 class="text-4xl text-gold mb-6">A Solução Integrada</h2>
+        <p class="text-xl text-white mb-10 max-w-4xl">
+            Uma plataforma web robusta que centraliza a gestão, garante a qualidade dos ativos e oferece transparência jurídica e financeira.
+        </p>
+        
+        <div class="grid grid-cols-3 gap-6 w-full max-w-5xl">
+            <div class="bg-slate-800 p-8 rounded-lg border-t-2 border-blue-500 hover:bg-slate-700 transition duration-300">
+                <i class="fas fa-laptop-code text-4xl text-blue-400 mb-4"></i>
+                <h3 class="text-xl font-bold text-white mb-3">Interface Digital</h3>
+                <p class="text-sm text-gray-400">Dashboard intuitivo para acompanhamento de pedidos, status e histórico, eliminando planilhas manuais.</p>
+            </div>
+            <div class="bg-slate-800 p-8 rounded-lg border-t-2 border-gold hover:bg-slate-700 transition duration-300">
+                <i class="fas fa-boxes text-4xl text-gold mb-4"></i>
+                <h3 class="text-xl font-bold text-white mb-3">Gestão de Ativos</h3>
+                <p class="text-sm text-gray-400">Controle rigoroso de estoque e disponibilidade em tempo real, evitando "overbooking" de equipamentos.</p>
+            </div>
+            <div class="bg-slate-800 p-8 rounded-lg border-t-2 border-green-500 hover:bg-slate-700 transition duration-300">
+                <i class="fas fa-file-contract text-4xl text-green-400 mb-4"></i>
+                <h3 class="text-xl font-bold text-white mb-3">Segurança Jurídica</h3>
+                <p class="text-sm text-gray-400">Geração automática de contratos e termos de responsabilidade, protegendo ambas as partes.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 5: SEGURANÇA E CONFIABILIDADE (Ajustado para centralização) -->
+    <div class="slide">
+        <div class="flex flex-col justify-center items-center h-full w-full max-w-5xl">
+            <div class="w-full text-center mb-10">
+                <h2 class="text-5xl text-gold mb-3 font-serif">Pilar de Segurança</h2>
+                <div class="w-48 h-1 bg-gradient-to-r from-transparent via-gold to-transparent mx-auto mb-6"></div>
+                <p class="text-gray-300 text-lg">
+                    Em eventos, falhas não são uma opção. Nossa arquitetura de segurança opera em três níveis distintos.
+                </p>
+            </div>
+            <div class="w-full space-y-6 text-left">
+                <div class="glass-box flex items-start gap-4 mx-auto max-w-3xl">
+                    <div class="bg-blue-900 p-3 rounded-full"><i class="fas fa-lock text-gold"></i></div>
+                    <div>
+                        <h4 class="text-lg font-bold text-white">Segurança de Dados (LGPD)</h4>
+                        <p class="text-sm text-gray-400">Criptografia de ponta a ponta (bcrypt) para dados sensíveis dos clientes e transações financeiras.</p>
+                    </div>
+                </div>
+                <div class="glass-box flex items-start gap-4 mx-auto max-w-3xl">
+                    <div class="bg-blue-900 p-3 rounded-full"><i class="fas fa-hard-hat text-gold"></i></div>
+                    <div>
+                        <h4 class="text-lg font-bold text-white">Segurança Operacional</h4>
+                        <p class="text-sm text-gray-400">Todos os equipamentos possuem laudos técnicos atualizados e cronograma de manutenção preventiva obrigatória.</p>
+                    </div>
+                </div>
+                <div class="glass-box flex items-start gap-4 mx-auto max-w-3xl">
+                    <div class="bg-blue-900 p-3 rounded-full"><i class="fas fa-truck-loading text-gold"></i></div>
+                    <div>
+                        <h4 class="text-lg font-bold text-white">Rastreabilidade Logística</h4>
+                        <p class="text-sm text-gray-400">Monitoramento do fluxo de equipamentos desde a saída do armazém até a montagem e desmontagem.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 6: MATERIAIS E EQUIPAMENTOS (Ajustado para o pedido) -->
+    <div class="slide">
+        <h2 class="text-4xl text-white mb-8 text-center"><span class="text-gold">Excelência</span> em Materiais e Equipamentos</h2>
+        <p class="text-center text-gray-400 mb-10 max-w-3xl mx-auto">
+            Trabalhamos apenas com marcas líderes de mercado para garantir a fidelidade sonora e visual que o projeto do cliente exige.
+        </p>
+        
+        <div class="flex gap-10 w-full max-w-7xl mx-auto items-center h-full">
+            <!-- COLUNA ESQUERDA: Textos Empilhados (usando o glass-box para estilo) -->
+            <div class="w-1/2 flex flex-col gap-8 justify-center">
+                
+                <!-- Audiovisual de Alta Performance -->
+                <div class="glass-box border-l-8 border-gold p-6">
+                    <h3 class="text-2xl text-gold mb-4 font-serif">Audiovisual de Alta Performance</h3>
+                    <ul class="space-y-3 text-gray-300">
+                        <li class="flex items-center"><i class="fas fa-volume-up text-blue-500 mr-3"></i> Sistemas de Som Line Array (JBL/Bose)</li>
+                        <li class="flex items-center"><i class="fas fa-sliders-h text-blue-500 mr-3"></i> Mesas de Som Digitais (Yamaha/Behringer)</li>
+                        <li class="flex items-center"><i class="fas fa-microphone text-blue-500 mr-3"></i> Microfones Shure de Alta Fidelidade</li>
+                    </ul>
+                </div>
+                
+                <!-- Iluminação e Estruturas -->
+                <div class="glass-box border-l-8 border-blue-500 p-6">
+                    <h3 class="text-2xl text-blue-400 mb-4 font-serif">Iluminação e Estruturas</h3>
+                    <ul class="space-y-3 text-gray-300">
+                        <li class="flex items-center"><i class="fas fa-lightbulb text-gold mr-3"></i> Moving Heads e Painéis de LED P3</li>
+                        <li class="flex items-center"><i class="fas fa-sitemap text-gold mr-3"></i> Estruturas de Alumínio Box Truss Q30</li>
+                        <li class="flex items-center"><i class="fas fa-plug text-gold mr-3"></i> Cabeamento Blindado  <span class="text-gold"> em norma ABNT 5410/2004</span></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- COLUNA DIREITA: Espaço para Imagem Dourada (Ajustado para ser MAIOR e Flexível) -->
+            <div class="w-1/2 flex justify-center items-center">
+                <!-- MOLDURA DA IMAGEM (Usando max-w-2xl para ser bem maior) -->
+                <div class="w-full max-w-2xl h-auto overflow-hidden relative border-4 border-gold p-1 rounded-xl shadow-2xl bg-slate-900">
+                    
+                    <!-- COLOQUE SUA IMAGEM AQUI (Substituí o caminho local por um placeholder) -->
+                    <!-- O placeholder tem proporção 4:3 para demonstrar a flexibilidade. -->
+                    <img src="c:\Users\Mieli\OneDrive\Documentos\JUANEVENTOS\apresentação\equipamentos.png" 
+                         onerror="this.style.display='none'; document.getElementById('placeholder-icon-6').classList.remove('hidden');" 
+                         class="w-full h-full object-contain rounded-lg" 
+                         alt="Imagem dos Equipamentos Juan Eventos">
+                    
+                    <!-- Ícone de fallback caso a imagem não carregue -->
+                    <div id="placeholder-icon-6" class="absolute inset-0 hidden w-full h-full bg-slate-800 flex-col items-center justify-center text-center p-4">
+                        <i class="fas fa-image text-6xl text-gold mb-2"></i>
+                        <p class="text-gray-400 text-sm">Insira o URL da sua imagem (proporção 4:3 ou 16:9)</p>
+                        <p class="text-gray-400 text-xs mt-1">Exemplo: Line Array ou Painel de LED</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- SLIDE 7: TECNOLOGIA E DESENVOLVIMENTO (Ajustado para centralização) -->
+    <div class="slide">
+        <h2 class="text-4xl text-white mb-12">Arquitetura de Software</h2>
+        <div class="flex gap-10 w-full max-w-5xl">
+            <div class="w-1/2 space-y-6 text-left">
+                <p class="text-gray-300 text-justify leading-relaxed">
+                    O sistema foi desenvolvido utilizando uma arquitetura moderna e escalável, focada em performance e manutenibilidade. A escolha da stack tecnológica reflete a necessidade de um sistema em tempo real e responsivo.
+                </p>
+                <div class="glass-box">
+                    <h4 class="text-gold font-bold mb-2">Back-end</h4>
+                    <p class="text-sm text-gray-400">Node.js com Express. Arquitetura MVC (Model-View-Controller) para separação clara de responsabilidades.</p>
+                </div>
+                <div class="glass-box">
+                    <h4 class="text-gold font-bold mb-2">Banco de Dados</h4>
+                    <p class="text-sm text-gray-400">MySQL Relacional. Modelagem de dados normalizada para garantir integridade referencial entre Usuários, Eventos e Equipamentos.</p>
+                </div>
+            </div>
+            <div class="w-1/2 flex justify-center items-center">
+                <div class="grid grid-cols-2 gap-6 w-full">
+                    <div class="bg-white text-slate-900 p-6 rounded text-center font-bold shadow-lg">NODE.JS</div>
+                    <div class="bg-white text-slate-900 p-6 rounded text-center font-bold shadow-lg">MYSQL</div>
+                    <div class="bg-white text-slate-900 p-6 rounded text-center font-bold shadow-lg">TAILWIND CSS</div>
+                    <div class="bg-white text-slate-900 p-6 rounded text-center font-bold shadow-lg">JAVASCRIPT (ES6+)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 8: EXPERIÊNCIA DO USUÁRIO (UX) (Ajustado para centralização) -->
+    <div class="slide">
+        <h2 class="text-4xl text-gold mb-8 text-center">A Experiência do Cliente (UX)</h2>
+        <p class="text-center text-gray-300 max-w-3xl mb-12 mx-auto">
+            O site foi projetado não apenas para ser funcional, mas para guiar o usuário em uma jornada de compra fluida e confiável.
+        </p>
+            
+        <div class="w-full grid grid-cols-3 gap-8 max-w-5xl">
+            <div class="text-center p-6 border border-gray-700 rounded-lg hover:border-gold transition">
+                <div class="text-5xl text-blue-500 mb-4">01</div>
+                <h3 class="text-xl font-bold text-white mb-2">Descoberta</h3>
+                <p class="text-sm text-gray-400">Catálogo visual e detalhado. O cliente vê exatamente o que está contratando.</p>
+            </div>
+            <div class="text-center p-6 border border-gray-700 rounded-lg hover:border-gold transition">
+                <div class="text-5xl text-blue-500 mb-4">02</div>
+                <h3 class="text-xl font-bold text-white mb-2">Autonomia</h3>
+                <p class="text-sm text-gray-400">Cadastro simplificado e Dashboard pessoal para gerenciamento sem burocracia.</p>
+            </div>
+            <div class="text-center p-6 border border-gray-700 rounded-lg hover:border-gold transition">
+                <div class="text-5xl text-blue-500 mb-4">03</div>
+                <h3 class="text-xl font-bold text-white mb-2">Retenção</h3>
+                <p class="text-sm text-gray-400">Histórico de eventos e facilidade para "Recontratar" serviços anteriores.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 9: VISÃO DE FUTURO (PERSONALIZADO E CENTRALIZADO) -->
+    <div class="slide">
+        <h2 class="text-5xl text-gold font-serif mb-12">Visão de Futuro</h2>
+        <div class="flex items-center justify-between h-auto gap-12 w-full max-w-6xl">
+            <!-- Lado Esquerdo: Slogan Elegante (Texto alinhado à esquerda dentro do container) -->
+            <div class="w-1/2 text-left">
+                <div class="glass-box border-l-0 border-t-4 border-gold">
+                    <p class="text-sm text-gray-400 mb-4 tracking-widest uppercase">Nossa Missão</p>
+                    <h2 class="text-3xl font-serif text-white italic leading-relaxed">
+                        "Transformando <span class="text-gold">necessidades</span> em experiências tecnológicas <span class="text-gold">memoráveis</span> e seguras."
+                    </h2>
+                </div>
+                <!-- Adicionando mais alguns pontos para enriquecer o conteúdo -->
+                <p class="mt-6 text-gray-400 text-sm">
+                    Acreditamos que o futuro do setor de eventos é a convergência entre o físico e o digital.
+                </p>
+                <ul class="mt-2 space-y-2 text-gray-400 text-sm list-disc pl-5">
+                    <li class="flex items-center"><i class="fas fa-rocket text-gold mr-3"></i> Integração com Internet das Coisas (IoT) para monitoramento de ativos.</li>
+                    <li class="flex items-center"><i class="fas fa-brain text-gold mr-3"></i> Inteligência Artificial para sugestão de setups baseada em perfil de eventos.</li>
+                </ul>
+            </div>
+
+            <!-- Lado Direito: Espaço para Imagem Dourada (Centralizado no espaço) -->
+            <div class="w-1/2 flex justify-center items-center">
+                <!-- MOLDURA DA IMAGEM -->
+                <div class="image-frame-gold w-full max-w-md h-auto aspect-square overflow-hidden relative">
+                    
+                    <!-- COLOQUE SUA IMAGEM AQUI (Substitua 'sua-imagem-dourada.png') -->
+                    <img src="c:\Users\Mieli\OneDrive\Documentos\JUANEVENTOS\apresentação\dourado.png" onerror="this.style.display='none'; document.getElementById('placeholder-icon').style.display='flex';" class="w-full h-full object-cover rounded-lg" alt="Imagem Futuro Dourado">
+                    
+                    <!-- Ícone de fallback caso a imagem não carregue -->
+                    <div id="placeholder-icon" class="hidden w-full h-full bg-slate-800 flex-col items-center justify-center text-center p-4">
+                        <i class="fas fa-image text-4xl text-gold mb-2"></i>
+                        <p class="text-gray-400 text-xs">Insira: sua-imagem-dourada.png</p>
+                        <p class="text-gray-400 text-xs mt-1">(A imagem deve ter proporção 1:1)</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 10: CONCLUSÃO (JÁ CENTRALIZADO) -->
+    <div class="slide bg-center bg-cover" style="background-image: linear-gradient(rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.9)), url('fundodourado.png');">
+        <div class="flex flex-col h-full justify-center items-center text-center w-full">
+            <h2 class="text-5xl font-bold text-white mb-8">Obrigado</h2>
+            <p class="text-2xl text-gold mb-12 font-serif italic">"Transformando ideias em experiências memoráveis."</p>
+            
+            <div class="grid grid-cols-2 gap-12 text-left mt-8 w-full max-w-2xl mx-auto">
+                <div>
+                    <h4 class="text-gray-500 text-sm uppercase tracking-widest mb-2">Contato</h4>
+                    <p class="text-white text-lg">juandequevedo</p>
+                    <p class="text-white text-lg">(47) 99432709</p>
+                </div>
+                <div>
+                    <h4 class="text-gray-500 text-sm uppercase tracking-widest mb-2">Links</h4>
+                    <p class="text-white text-lg">github.com/juaneventos</p>
+                    <p class="text-white text-lg">juaneventos.com.br</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const pageNumberSpan = document.getElementById('pageNumber');
+
+        function updateSlide() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active');
+                if (index === currentSlide) {
+                    slide.classList.add('active');
+                }
+            });
+            pageNumberSpan.textContent = currentSlide + 1;
+        }
+
+        function changeSlide(direction) {
+            const nextSlide = currentSlide + direction;
+            if (nextSlide >= 0 && nextSlide < slides.length) {
+                currentSlide = nextSlide;
+                updateSlide();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'Space') changeSlide(1);
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+        });
+
+        // Inicializa o primeiro slide centralizado
+        updateSlide();
+    </script>
+</body>
+</html>

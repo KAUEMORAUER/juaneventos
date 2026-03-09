@@ -1,0 +1,7 @@
+.watermark-bg {
+    background-image: url('JUANEVENTOS/public/fundodourado.png/assets/watermark.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    opacity: 0.1;
+}
